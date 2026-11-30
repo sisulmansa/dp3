@@ -124,6 +124,7 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
+        gap: 10px;
         padding: 8px 0;
         border-bottom: 1px dashed #dee2e6;
         font-size: 14.5px;
@@ -143,60 +144,41 @@
         font-size: 12px;
         padding: 4px 8px;
         border-radius: 4px;
-        margin-right: 12px;
+        margin-right: 10px;
         min-width: 45px;
         text-align: center;
         border: 1px solid #ced4da;
+        flex-shrink: 0;
       }
 
-      /* iOS 스타일 토글 스위치 CSS */
-      .switch {
-        position: relative;
-        display: inline-block;
-        width: 46px;
-        height: 24px;
-        margin-bottom: 0;
+      /* 계량기 값 입력창 스타일 */
+      .meter-input {
+        width: 115px;
+        padding: 6px 10px;
+        font-size: 14.5px;
+        font-weight: bold;
+        text-align: right;
+        color: #212529;
+        background-color: #ffffff;
+        border: 1.5px solid #ced4da;
+        border-radius: 8px;
+        transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+        flex-shrink: 0;
       }
-      .switch input {
-        opacity: 0;
-        width: 0;
-        height: 0;
+      .meter-input::placeholder {
+        color: #adb5bd;
+        font-weight: normal;
+        font-size: 13px;
       }
-      .slider {
-        position: absolute;
-        cursor: pointer;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        background-color: #ccc;
-        transition: 0.4s;
+      .meter-input:focus {
+        outline: none;
+        border-color: #0d6efd;
+        box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.15);
       }
-      .slider:before {
-        position: absolute;
-        content: '';
-        height: 20px;
-        width: 20px;
-        left: 2px;
-        bottom: 2px;
-        background-color: white;
-        transition: 0.4s;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
-      }
-      input:checked + .slider {
-        background-color: #34c759;
-      }
-      input:focus + .slider {
-        box-shadow: 0 0 1px #34c759;
-      }
-      input:checked + .slider:before {
-        transform: translateX(22px);
-      }
-      .slider.round {
-        border-radius: 34px;
-      }
-      .slider.round:before {
-        border-radius: 50%;
+      .meter-input.filled {
+        border-color: #34c759;
+        background-color: #f0fdf4;
+        color: #146c43;
       }
 
       /* 하단 고정 버튼 영역 */
@@ -239,13 +221,13 @@
         <div class="roadmap-info">
           🚶‍♂️ 총 11개 지점 순회 경로 안내 (❶ ~ ⓫)<br />
           <span style="font-size: 12px; font-weight: normal"
-            >(검침 완료 시 우측 스위치를 눌러 체크하세요)</span
+            >(우측 입력란에 계량기 값을 입력하면 자동 저장됩니다)</span
           >
         </div>
 
         <!-- E6 구역 -->
         <div class="zone-card zone-e6">
-          <div class="zone-title">🏢 E6-North</div>
+          <div class="zone-title">🏢 E6-North (1 Page)</div>
           <div class="location-box">
             <div class="location-title">
               <span class="location-number">1</span> E6-B2-PS#1
@@ -255,25 +237,19 @@
                 <div class="meter-item-left">
                   <span class="meter-badge">6번</span> E6 저층부 중수
                 </div>
-                <label class="switch"
-                  ><input type="checkbox" /><span class="slider round"></span
-                ></label>
+                <input type="text" inputmode="decimal" class="meter-input" placeholder="16,657" />
               </li>
               <li>
                 <div class="meter-item-left">
                   <span class="meter-badge">7번</span> E6 고층부 중수
                 </div>
-                <label class="switch"
-                  ><input type="checkbox" /><span class="slider round"></span
-                ></label>
+                <input type="text" inputmode="decimal" class="meter-input" placeholder="13,520" />
               </li>
               <li>
                 <div class="meter-item-left">
                   <span class="meter-badge">8번</span> E6 냉각탑 보급수
                 </div>
-                <label class="switch"
-                  ><input type="checkbox" /><span class="slider round"></span
-                ></label>
+                <input type="text" inputmode="decimal" class="meter-input" placeholder="357,155" />
               </li>
             </ul>
           </div>
@@ -281,7 +257,7 @@
 
         <!-- E8 구역 -->
         <div class="zone-card zone-e8">
-          <div class="zone-title">🏢 E8-North</div>
+          <div class="zone-title">🏢 E8-North (1 Page)</div>
           <div class="location-box">
             <div class="location-title">
               <span class="location-number">2</span> E8-B2-기계실
@@ -291,73 +267,55 @@
                 <div class="meter-item-left">
                   <span class="meter-badge">9번</span> E8 저층부 급수
                 </div>
-                <label class="switch"
-                  ><input type="checkbox" /><span class="slider round"></span
-                ></label>
+                <input type="text" inputmode="decimal" class="meter-input" placeholder="336,011" />
               </li>
               <li>
                 <div class="meter-item-left">
                   <span class="meter-badge">10번</span> E8 고층부 급수
                 </div>
-                <label class="switch"
-                  ><input type="checkbox" /><span class="slider round"></span
-                ></label>
+                <input type="text" inputmode="decimal" class="meter-input" placeholder="44,379" />
               </li>
               <li>
                 <div class="meter-item-left">
                   <span class="meter-badge">11번</span> E8 저층부 급탕
                 </div>
-                <label class="switch"
-                  ><input type="checkbox" /><span class="slider round"></span
-                ></label>
+                <input type="text" inputmode="decimal" class="meter-input" placeholder="8,022" />
               </li>
               <li>
                 <div class="meter-item-left">
                   <span class="meter-badge">12번</span> E8 고층부 급탕
                 </div>
-                <label class="switch"
-                  ><input type="checkbox" /><span class="slider round"></span
-                ></label>
+                <input type="text" inputmode="decimal" class="meter-input" placeholder="5,994" />
               </li>
               <li>
                 <div class="meter-item-left">
                   <span class="meter-badge">13번</span> E8 난 방(Gcal)
                 </div>
-                <label class="switch"
-                  ><input type="checkbox" /><span class="slider round"></span
-                ></label>
+                <input type="text" inputmode="decimal" class="meter-input" placeholder="22,144" />
               </li>
               <li>
                 <div class="meter-item-left">
                   <span class="meter-badge">14번</span> E8 저층부 중수
                 </div>
-                <label class="switch"
-                  ><input type="checkbox" /><span class="slider round"></span
-                ></label>
+                <input type="text" inputmode="decimal" class="meter-input" placeholder="10,857" />
               </li>
               <li>
                 <div class="meter-item-left">
                   <span class="meter-badge">15번</span> E8 고층부 중수
                 </div>
-                <label class="switch"
-                  ><input type="checkbox" /><span class="slider round"></span
-                ></label>
+                <input type="text" inputmode="decimal" class="meter-input" placeholder="25,386" />
               </li>
               <li>
                 <div class="meter-item-left">
                   <span class="meter-badge">16번</span> E8 냉각탑 보급수
                 </div>
-                <label class="switch"
-                  ><input type="checkbox" /><span class="slider round"></span
-                ></label>
+                <input type="text" inputmode="decimal" class="meter-input" placeholder="116,309" />
               </li>
               <li>
                 <div class="meter-item-left">
                   <span class="meter-badge">17번</span> E8 열 량
                 </div>
-                <label class="switch"
-                  ><input type="checkbox" /><span class="slider round"></span
-                ></label>
+                <input type="text" inputmode="decimal" class="meter-input" placeholder="1,358,926" />
               </li>
             </ul>
           </div>
@@ -367,7 +325,7 @@
         <div class="zone-card zone-e5">
           <div class="zone-title">🏢 E5동</div>
 
-          <h6 class="fw-bold mt-2 text-primary">E5-North</h6>
+          <h6 class="fw-bold mt-2 text-primary">E5-North (3 Page)</h6>
           <div class="location-box">
             <div class="location-title">
               <span class="location-number">3</span> E5-3F-PS#2
@@ -377,30 +335,24 @@
                 <div class="meter-item-left">
                   <span class="meter-badge">2번</span> E5 급수 (PS#2)
                 </div>
-                <label class="switch"
-                  ><input type="checkbox" /><span class="slider round"></span
-                ></label>
+                <input type="text" inputmode="decimal" class="meter-input" placeholder=824" />
               </li>
               <li>
                 <div class="meter-item-left">
                   <span class="meter-badge">3번</span> E5 급수 (PS#2)
                 </div>
-                <label class="switch"
-                  ><input type="checkbox" /><span class="slider round"></span
-                ></label>
+                <input type="text" inputmode="decimal" class="meter-input" placeholder=587" />
               </li>
               <li>
                 <div class="meter-item-left">
                   <span class="meter-badge">4번</span> E5 RO (PS#2)
                 </div>
-                <label class="switch"
-                  ><input type="checkbox" /><span class="slider round"></span
-                ></label>
+                <input type="text" inputmode="decimal" class="meter-input" placeholder="8" />
               </li>
             </ul>
           </div>
 
-          <h6 class="fw-bold mt-4 text-primary">E5-South</h6>
+          <h6 class="fw-bold mt-4 text-primary">E5-South (3 Page)</h6>
           <div class="location-box">
             <div class="location-title">
               <span class="location-number">4</span> E5-3F-PS#5
@@ -410,9 +362,7 @@
                 <div class="meter-item-left">
                   <span class="meter-badge">1번</span> E5 급수 (PS#5)
                 </div>
-                <label class="switch"
-                  ><input type="checkbox" /><span class="slider round"></span
-                ></label>
+                <input type="text" inputmode="decimal" class="meter-input" placeholder="367" />
               </li>
             </ul>
           </div>
@@ -426,13 +376,12 @@
                 <div class="meter-item-left">
                   <span class="meter-badge">7번</span> E5 급수 (PS#5)
                 </div>
-                <label class="switch"
-                  ><input type="checkbox" /><span class="slider round"></span
-                ></label>
+                <input type="text" inputmode="decimal" class="meter-input" placeholder="75" />
               </li>
             </ul>
           </div>
 
+          <h6 class="fw-bold mt-4 text-primary">E5-South (2 Page)</h6>
           <div class="location-box">
             <div class="location-title">
               <span class="location-number">6</span> E5-B1-기계실
@@ -442,17 +391,13 @@
                 <div class="meter-item-left">
                   <span class="meter-badge">5번</span> 난 방(Gcal)
                 </div>
-                <label class="switch"
-                  ><input type="checkbox" /><span class="slider round"></span
-                ></label>
+                <input type="text" inputmode="decimal" class="meter-input" placeholder="11,489" />
               </li>
               <li>
                 <div class="meter-item-left">
                   <span class="meter-badge">9번</span> 냉 방(Gcal)
                 </div>
-                <label class="switch"
-                  ><input type="checkbox" /><span class="slider round"></span
-                ></label>
+                <input type="text" inputmode="decimal" class="meter-input" placeholder="2,159" />
               </li>
             </ul>
           </div>
@@ -466,49 +411,37 @@
                 <div class="meter-item-left">
                   <span class="meter-badge">3번</span> E5 저층부 급탕
                 </div>
-                <label class="switch"
-                  ><input type="checkbox" /><span class="slider round"></span
-                ></label>
+                <input type="text" inputmode="decimal" class="meter-input" placeholder="169,896" />
               </li>
               <li>
                 <div class="meter-item-left">
                   <span class="meter-badge">4번</span> E5 고층부 급탕
                 </div>
-                <label class="switch"
-                  ><input type="checkbox" /><span class="slider round"></span
-                ></label>
+                <input type="text" inputmode="decimal" class="meter-input" placeholder="174,012" />
               </li>
               <li>
                 <div class="meter-item-left">
                   <span class="meter-badge">14번</span> E5 냉동기 1번
                 </div>
-                <label class="switch"
-                  ><input type="checkbox" /><span class="slider round"></span
-                ></label>
+                <input type="text" inputmode="decimal" class="meter-input" placeholder="2,294,125" />
               </li>
               <li>
                 <div class="meter-item-left">
                   <span class="meter-badge">15번</span> E5 냉동기 2번
                 </div>
-                <label class="switch"
-                  ><input type="checkbox" /><span class="slider round"></span
-                ></label>
+                <input type="text" inputmode="decimal" class="meter-input" placeholder="2,022,864" />
               </li>
               <li>
                 <div class="meter-item-left">
                   <span class="meter-badge">16번</span> E5 냉동기 3번
                 </div>
-                <label class="switch"
-                  ><input type="checkbox" /><span class="slider round"></span
-                ></label>
+                <input type="text" inputmode="decimal" class="meter-input" placeholder="1,987,990" />
               </li>
               <li>
                 <div class="meter-item-left">
                   <span class="meter-badge">17번</span> E5 냉수 1차분용
                 </div>
-                <label class="switch"
-                  ><input type="checkbox" /><span class="slider round"></span
-                ></label>
+                <input type="text" inputmode="decimal" class="meter-input" placeholder="2,124,381" />
               </li>
             </ul>
           </div>
@@ -518,7 +451,7 @@
         <div class="zone-card zone-e7">
           <div class="zone-title">🏢 E7동</div>
 
-          <h6 class="fw-bold mt-2" style="color: #20c997">E7-South</h6>
+          <h6 class="fw-bold mt-2" style="color: #20c997">E7-South (1 Page)</h6>
           <div class="location-box">
             <div class="location-title">
               <span class="location-number">8</span> E7-B1-기계실
@@ -528,53 +461,42 @@
                 <div class="meter-item-left">
                   <span class="meter-badge">1번</span> E6 저층부 급수
                 </div>
-                <label class="switch"
-                  ><input type="checkbox" /><span class="slider round"></span
-                ></label>
+                <input type="text" inputmode="decimal" class="meter-input" placeholder="88,915" />
               </li>
               <li>
                 <div class="meter-item-left">
                   <span class="meter-badge">2번</span> E6 고층부 급수
                 </div>
-                <label class="switch"
-                  ><input type="checkbox" /><span class="slider round"></span
-                ></label>
+                <input type="text" inputmode="decimal" class="meter-input" placeholder="190,875" />
               </li>
               <li>
                 <div class="meter-item-left">
                   <span class="meter-badge">3번</span> E6 저층부 급탕
                 </div>
-                <label class="switch"
-                  ><input type="checkbox" /><span class="slider round"></span
-                ></label>
+                <input type="text" inputmode="decimal" class="meter-input" placeholder="5,183" />
               </li>
               <li>
                 <div class="meter-item-left">
                   <span class="meter-badge">4번</span> E6 고층부 급탕
                 </div>
-                <label class="switch"
-                  ><input type="checkbox" /><span class="slider round"></span
-                ></label>
+                <input type="text" inputmode="decimal" class="meter-input" placeholder="2,301" />
               </li>
               <li>
                 <div class="meter-item-left">
                   <span class="meter-badge">5번</span> E6 난 방(Gcal)
                 </div>
-                <label class="switch"
-                  ><input type="checkbox" /><span class="slider round"></span
-                ></label>
+                <input type="text" inputmode="decimal" class="meter-input" placeholder="39,947" />
               </li>
               <li>
                 <div class="meter-item-left">
-                  <span class="meter-badge">10번</span> E7 CS급탕
+                  <span class="meter-badge">10번</span> E7 CS급탕 (2 Page)
                 </div>
-                <label class="switch"
-                  ><input type="checkbox" /><span class="slider round"></span
-                ></label>
+                <input type="text" inputmode="decimal" class="meter-input" placeholder="2,737" />
               </li>
             </ul>
           </div>
 
+          <h6 class="fw-bold mt-2" style="color: #20c997">E7-South (2 Page)</h6>
           <div class="location-box">
             <div class="location-title">
               <span class="location-number">9</span> E7-B2-기계실
@@ -584,25 +506,19 @@
                 <div class="meter-item-left">
                   <span class="meter-badge">11번</span> CDA냉각수
                 </div>
-                <label class="switch"
-                  ><input type="checkbox" /><span class="slider round"></span
-                ></label>
+                <input type="text" inputmode="decimal" class="meter-input" placeholder="77,239" />
               </li>
               <li>
                 <div class="meter-item-left">
                   <span class="meter-badge">12번</span> 저층부급수
                 </div>
-                <label class="switch"
-                  ><input type="checkbox" /><span class="slider round"></span
-                ></label>
+                <input type="text" inputmode="decimal" class="meter-input" placeholder="60,596" />
               </li>
               <li>
                 <div class="meter-item-left">
                   <span class="meter-badge">13번</span> 저층부중수
                 </div>
-                <label class="switch"
-                  ><input type="checkbox" /><span class="slider round"></span
-                ></label>
+                <input type="text" inputmode="decimal" class="meter-input" placeholder="413" />
               </li>
             </ul>
           </div>
@@ -616,46 +532,36 @@
                 <div class="meter-item-left">
                   <span class="meter-badge">1번</span> E7 저층부 급수
                 </div>
-                <label class="switch"
-                  ><input type="checkbox" /><span class="slider round"></span
-                ></label>
+                <input type="text" inputmode="decimal" class="meter-input" placeholder="147,962" />
               </li>
               <li>
                 <div class="meter-item-left">
                   <span class="meter-badge">2번</span> E7 고층부 급수
                 </div>
-                <label class="switch"
-                  ><input type="checkbox" /><span class="slider round"></span
-                ></label>
+                <input type="text" inputmode="decimal" class="meter-input" placeholder="179,128" />
               </li>
               <li>
                 <div class="meter-item-left">
                   <span class="meter-badge">6번</span> E7 저층부 중수
                 </div>
-                <label class="switch"
-                  ><input type="checkbox" /><span class="slider round"></span
-                ></label>
+                <input type="text" inputmode="decimal" class="meter-input" placeholder="4,349" />
               </li>
               <li>
                 <div class="meter-item-left">
                   <span class="meter-badge">7번</span> E7 고층부 중수
                 </div>
-                <label class="switch"
-                  ><input type="checkbox" /><span class="slider round"></span
-                ></label>
+                <input type="text" inputmode="decimal" class="meter-input" placeholder="6,091" />
               </li>
               <li>
                 <div class="meter-item-left">
                   <span class="meter-badge">8번</span> E7 냉각탑 보급수
                 </div>
-                <label class="switch"
-                  ><input type="checkbox" /><span class="slider round"></span
-                ></label>
+                <input type="text" inputmode="decimal" class="meter-input" placeholder="454,744" />
               </li>
             </ul>
           </div>
 
-          <h6 class="fw-bold mt-4" style="color: #20c997">E7-North</h6>
+          <h6 class="fw-bold mt-4" style="color: #20c997">E7-North (3 Page)</h6>
           <div class="location-box">
             <div class="location-title">
               <span class="location-number">11</span> E7-3F-PS#3
@@ -665,17 +571,13 @@
                 <div class="meter-item-left">
                   <span class="meter-badge">5번</span> E7 급수 (PS#3)
                 </div>
-                <label class="switch"
-                  ><input type="checkbox" /><span class="slider round"></span
-                ></label>
+                <input type="text" inputmode="decimal" class="meter-input" placeholder="1,052" />
               </li>
               <li>
                 <div class="meter-item-left">
                   <span class="meter-badge">6번</span> E7 RO (PS#3)
                 </div>
-                <label class="switch"
-                  ><input type="checkbox" /><span class="slider round"></span
-                ></label>
+                <input type="text" inputmode="decimal" class="meter-input" placeholder="2" />
               </li>
             </ul>
           </div>
@@ -695,65 +597,72 @@
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
-    <!-- JS 로직 추가 -->
+    <!-- JS 로직 -->
     <script>
-      const STORAGE_KEY = 'monthly_meter_reading_state';
+      const STORAGE_KEY = 'monthly_meter_reading_values';
 
-      // 0. 카운터 업데이트 함수
+      // 카운터 및 입력 완료 스타일 업데이트
       function updateCounter() {
-        const checkboxes = document.querySelectorAll('.switch input[type="checkbox"]');
-        const total = checkboxes.length;
-        const checked = Array.from(checkboxes).filter(cb => cb.checked).length;
-        document.getElementById('titleCounter').textContent = `${checked} / ${total}`;
+        const inputs = document.querySelectorAll('.meter-input');
+        const total = inputs.length;
+        let filledCount = 0;
+
+        inputs.forEach(input => {
+          if (input.value.trim() !== '') {
+            input.classList.add('filled');
+            filledCount++;
+          } else {
+            input.classList.remove('filled');
+          }
+        });
+
+        const counterEl = document.getElementById('titleCounter');
+        counterEl.textContent = `${filledCount} / ${total}`;
+        counterEl.className = filledCount === total ? 'badge bg-success' : 'badge bg-secondary';
       }
 
-      // 1. 체크박스 상태 자동 저장 함수 (알림 없음)
+      // 입력값 자동 저장
       function autoSave() {
-        const checkboxes = document.querySelectorAll('.switch input[type="checkbox"]');
-        const state = Array.from(checkboxes).map(cb => cb.checked);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        const inputs = document.querySelectorAll('.meter-input');
+        const values = Array.from(inputs).map(input => input.value);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(values));
         updateCounter();
       }
 
-      // 2. 수동 저장 함수 (명시적 알림 제공)
-      function manualSave() {
-        autoSave();
-        alert('검침 내역이 안전하게 저장되었습니다.');
-      }
-
-      // 3. 저장된 상태 불러오기 함수
+      // 저장된 입력값 불러오기
       function loadData() {
         const saved = localStorage.getItem(STORAGE_KEY);
         if (saved) {
-          const state = JSON.parse(saved);
-          const checkboxes = document.querySelectorAll('.switch input[type="checkbox"]');
-          checkboxes.forEach((cb, index) => {
-            if (state[index] !== undefined) {
-              cb.checked = state[index];
+          const values = JSON.parse(saved);
+          const inputs = document.querySelectorAll('.meter-input');
+          inputs.forEach((input, index) => {
+            if (typeof values[index] === 'string') {
+              input.value = values[index];
             }
           });
         }
         updateCounter();
       }
 
-      // 4. 전체 초기화 함수
+      // 전체 초기화
       function resetData() {
-        if (confirm('저장된 검침 결과를 모두 초기화하시겠습니까?')) {
+        if (confirm('저장된 계량기 검침 값을 모두 초기화하시겠습니까?')) {
           localStorage.removeItem(STORAGE_KEY);
-          const checkboxes = document.querySelectorAll('.switch input[type="checkbox"]');
-          checkboxes.forEach(cb => cb.checked = false);
+          const inputs = document.querySelectorAll('.meter-input');
+          inputs.forEach(input => {
+            input.value = '';
+          });
           updateCounter();
         }
       }
 
-      // 페이지가 로드될 때 데이터 불러오기 및 자동저장 이벤트 리스너 등록
+      // 페이지 로드 시 데이터 복원 및 이벤트 리스너 등록
       document.addEventListener('DOMContentLoaded', () => {
         loadData();
-        
-        // 체크박스 상태가 변경될 때마다 자동 저장 및 카운터 동기화 실행
-        const checkboxes = document.querySelectorAll('.switch input[type="checkbox"]');
-        checkboxes.forEach(cb => {
-          cb.addEventListener('change', autoSave);
+
+        const inputs = document.querySelectorAll('.meter-input');
+        inputs.forEach(input => {
+          input.addEventListener('input', autoSave);
         });
       });
     </script>
