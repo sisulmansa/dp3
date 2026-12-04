@@ -330,12 +330,7 @@
                     <input class="form-check-input chk-item" type="checkbox" role="switch" id="chk3_17">
                     <label class="form-check-label" for="chk3_17">엘베 오른쪽 공조실 - <span class="barcode">아뜨리움/스태프</span></label> 
                 </div>
-                <div class="form-check form-switch mb-3">
-                    <input class="form-check-input chk-item" type="checkbox" role="switch" id="chk3_16">
-                    <label class="form-check-label" for="chk3_16">엘베 왼쪽 공조실 - <span class="barcode">파일럿 공조기</span> B23</label> 
-                </div>
-
-                <div class="record-box mb-4">
+                <div class="record-box mb-3">
                     <h6 class="fw-bold text-primary mb-2">E6 냉각수 기록작성</h6>
                     
                     <h6 class="fw-bold mt-4">냉각탑냉각수</h6>
@@ -372,7 +367,18 @@
                     <p class="result-text" id="res_e6_b2_cw"></p>
                 </div>
 
+                <div class="form-check form-switch mb-4">
+                    <input class="form-check-input chk-item" type="checkbox" role="switch" id="chk3_16">
+                    <label class="form-check-label" for="chk3_16">엘베 왼쪽 공조실 - <span class="barcode">파일럿 공조기</span> B2~3</label> 
+                </div>
+
                 <h5 class="card-title fw-bold text-primary border-bottom pb-2 mt-4">B4-North</h5>
+
+                <div class="form-check form-switch mb-3">
+                    <input class="form-check-input chk-item" type="checkbox" role="switch" id="chk3_22">
+                    <label class="form-check-label" for="chk3_22">폐수중계조 Di/An 유량수치 비교점검</label>
+                </div>
+
                 <div class="form-check form-switch mb-3">
                     <input class="form-check-input chk-item" type="checkbox" role="switch" id="chk3_19">
                     <label class="form-check-label" for="chk3_19"><span class="barcode">졸라펌프실</span></label>
@@ -386,11 +392,6 @@
                 </div>                 
 
 
-                <div class="form-check form-switch mb-4">
-                    <input class="form-check-input chk-item" type="checkbox" role="switch" id="chk3_22">
-                    <label class="form-check-label" for="chk3_22">폐수중계조 Di/An 유량수치 비교점검</label>
-                </div>
-
                 <h5 class="card-title fw-bold text-primary border-bottom pb-2 mt-4">E6-South</h5>
                 <div class="form-check form-switch mb-3">
                     <input class="form-check-input chk-item" type="checkbox" role="switch" id="chk3_24">
@@ -402,7 +403,7 @@
                 </div>
                 <div class="form-check form-switch mb-3">
                     <input class="form-check-input chk-item" type="checkbox" role="switch" id="chk3_26">
-                    <label class="form-check-label" for="chk3_26">B4-<span class="barcode">수변전실</span></label>                    
+                    <label class="form-check-label" for="chk3_26">B4-<span class="barcode">수변전실</span>(UPS 필수)</label>                    
                 </div>
                 
                 <div class="record-box mb-2">
@@ -485,6 +486,34 @@
 
 
                 <h5 class="card-title fw-bold text-primary border-bottom pb-2 mt-4">6F 사무동 순찰</h5>
+
+	
+                <div class="form-check form-switch mb-4">
+                    <input class="form-check-input chk-item" type="checkbox" role="switch" id="chk4_11">
+                    <label class="form-check-label" for="chk4_11">바이오 CMC 연구소 BSL 순찰</label>
+                </div>                
+                        
+                        
+                <div class="record-box mb-3">
+                    <h6 class="fw-bold mb-3 text-primary">연구소내부 6302호 차압기록</h6>
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <div class="input-group input-group-sm">
+                                <span class="input-group-text" style="width: 80px;">외압(Pa)</span>
+                                <input type="text" class="form-control record-input" id="e8_6302_out">
+                            </div>
+                        </div>
+                        <div class="col-6">
+                            <div class="input-group input-group-sm">
+                                <span class="input-group-text" style="width: 80px;">내압(Pa)</span>
+                                <input type="text" class="form-control record-input" id="e8_6302_in">
+                            </div>
+                        </div>
+                    </div>
+                    <p class="result-text-pa">정상외압 : 6.23Pa 이상, &nbsp;&nbsp;&nbsp;정상내압 : 12.45Pa 이상</p>
+                </div>
+				
+
                 <div class="form-check form-switch mb-4">
                     <input class="form-check-input chk-item" type="checkbox" role="switch" id="chk4_61">
                     <label class="form-check-label" for="chk4_61">6F 남측 PS실 보일러 연도 결로누수</label>
@@ -551,31 +580,7 @@
                     <label class="form-check-label" for="chk4_10">EPS옆 PS#3 냉장냉동실험실</label>
                     <p class="small text-muted px-4">※ 프레온 가스점검 (온도, 알람, 트립)</p>
                 </div>
-                <div class="form-check form-switch mb-4">
-                    <input class="form-check-input chk-item" type="checkbox" role="switch" id="chk4_11">
-                    <label class="form-check-label" for="chk4_11">바이오 CMC 연구소 BSL 순찰</label>
-                </div>                
-                        
-                        
-                <div class="record-box mb-3">
-                    <h6 class="fw-bold mb-3 text-primary">연구소내부 6302호 차압기록</h6>
-                    <div class="row g-2">
-                        <div class="col-6">
-                            <div class="input-group input-group-sm">
-                                <span class="input-group-text" style="width: 80px;">외압(Pa)</span>
-                                <input type="text" class="form-control record-input" id="e8_6302_out">
-                            </div>
-                        </div>
-                        <div class="col-6">
-                            <div class="input-group input-group-sm">
-                                <span class="input-group-text" style="width: 80px;">내압(Pa)</span>
-                                <input type="text" class="form-control record-input" id="e8_6302_in">
-                            </div>
-                        </div>
-                    </div>
-                    <p class="result-text-pa">정상외압 : 6.23Pa 이상, &nbsp;&nbsp;&nbsp;정상내압 : 12.45Pa 이상</p>
-                </div>
-
+			
                 <h5 class="card-title fw-bold text-primary border-bottom pb-2 mt-4">5F 사무동 순찰</h5>
                 <div class="form-check form-switch mb-2">
                     <input class="form-check-input chk-item" type="checkbox" role="switch" id="chk4_8">
